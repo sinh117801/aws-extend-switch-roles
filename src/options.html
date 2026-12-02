@@ -1,218 +1,572 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AWS Extend Switch Roles - Configuration</title>
 <script type="module" src="js/options.js"></script>
 <style>
+:root {
+  --bg: #f2f3f5;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --text: #16191f;
+  --muted: #5f6b7a;
+  --border: #d5dbe1;
+  --border-strong: #aab3be;
+  --accent: #0a6cce;
+  --accent-hover: #0858a8;
+  --accent-soft: #e8f2fc;
+  --accent-text: #ffffff;
+  --success: #12804a;
+  --success-soft: #e6f5ec;
+  --danger: #c4231a;
+  --danger-soft: #fdeceb;
+  --warn-soft: #fff4dc;
+  --warn-text: #8a5800;
+  --code-bg: #f4f5f7;
+  --switch-off: #b6bec9;
+  --focus: 0 0 0 3px rgba(10, 108, 206, 0.35);
+  --radius: 10px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+.darkMode {
+  --bg: #0f1216;
+  --surface: #1a1f26;
+  --surface-2: #222831;
+  --text: #e8ebef;
+  --muted: #9aa5b3;
+  --border: #323a45;
+  --border-strong: #4a5462;
+  --accent: #4aa3f5;
+  --accent-hover: #75baf8;
+  --accent-soft: #15314d;
+  --accent-text: #0b1520;
+  --success: #4cd08a;
+  --success-soft: #133524;
+  --danger: #ff6b61;
+  --danger-soft: #3d1a18;
+  --warn-soft: #3a2e12;
+  --warn-text: #f3c76a;
+  --code-bg: #12161b;
+  --switch-off: #4a5462;
+  --focus: 0 0 0 3px rgba(74, 163, 245, 0.4);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box }
 html { padding: 0 }
 body {
-  background-color: #666;
-  font-size: 14px;
-  line-height: 1.25;
-  display: flex;
-  justify-content: center;
-  padding: 0;
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-h1 { font-size: 22px; margin-block: 14px 10px }
-h2 { font-size: 17px; margin-block: 14px }
-h3 { font-size: 15px; margin-block: 8px }
-section { margin-block: 10px 20px }
-.pane {
-  box-sizing: border-box;
-  height: 100vh;
-  max-width: 660px;
-  width: 100%;
-  padding-inline: 20px;
-}
-#settingPane {
-  background-color: #fff;
-  color: #000;
-}
-#howto {
-  background-color: #eee;
-  color: #444;
-  overflow-y: scroll;
-  padding-bottom: 25px;
-}
-#howto p {
-  line-height: 1.6;
-}
-#howto li {
-  margin-top: 0.3em;
-  margin-bottom: 0.3em;
-  line-height: 1.5;
-}
-a { text-decoration: none }
-.head {
-  font-size: 13px;
-  font-weight: bold;
-  margin: 5px 0;
-}
-#settings ul {
-  list-style: none;
-  margin: 0 0; padding: 0;
-}
-#settings ul li {
-  margin: 0;
-  padding: 0;
-  line-height: 26px;
-}
-input[type="checkbox"], 
-input[type="radio"] {
-  position: relative;
-  top: 2px;
-  margin-right: .33ex;
-}
-#awsConfigTextArea {
-  box-sizing: border-box;
-  font-size: 14px;
-  font-family: Consolas, "Courier New", Courier, Monaco, monospace;
-  padding: 0.5ex;
-  resize: none;
-  white-space: pre;
-  width: 100%;
-  height: calc(100vh - 456px);
-  margin: 8px 0;
-  max-height: 800px;
-}
-#colorValue {
-  font-family: monospace;
-  width: 9ex;
+a { color: var(--accent); text-decoration: none }
+a:hover { text-decoration: underline }
+h1, h2, h3 { line-height: 1.25 }
+h1 { font-size: 20px; margin: 0 }
+h2 { font-size: 16px; margin: 0 }
+h3 { font-size: 14px; margin: 18px 0 6px }
+p { margin: 0 0 10px }
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
 }
 pre {
-  border: 1px solid #484848;
-  box-sizing: border-box;
-  font-size: 14px;
-  font-family: Consolas, "Courier New", Courier, Monaco, monospace;
-  padding: 0.5ex;
-  overflow-x: hidden;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0 14px;
+  overflow-x: auto;
 }
-input, button {
-  font-size: 14px;
-  padding-block: 3px;
-}
-code {
-  color: #222;
-  font-weight: bold;
-}
-.success, #msgSpan, a { color: #1c1cff }
-.warn { color: #de1010 }
-.darkMode .success, .darkMode #msgSpan, .darkMode a { color: #2aedff }
-.darkMode .warn { color: #e82828 }
-.darkMode #settingPane {
-  background-color: #333;
-  color: #fff;
-}
-.darkMode #howto {
-  background-color: #444;
-  color: #bbb;
-}
-.darkMode code { color: #ddd }
-.darkMode pre { border-color: #979797 }
-.darkMode textarea, .darkMode input[type="text"] {
-  background-color: #222;
-  border-color: #9d9d9d;
-  color: #eee;
-}
-.formItem {
-  line-height: 32px;
-}
-.formItem label {
-  display: inline-block;
-  min-width: 4em;
-  padding-right: 1ex;
-}
-.radioGroup {
+
+/* ---------- layout ---------- */
+.topbar {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 22px 24px 4px;
   display: flex;
-  flex-direction: row;
-  line-height: 26px;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-.radioGroup label {
-  margin-left: .5ex;
-  margin-right: 1ex;
+.topbar .subtitle { color: var(--muted); font-size: 13px }
+.layout {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 24px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
+  gap: 20px;
+  align-items: start;
+}
+#settingPane { display: flex; flex-direction: column; gap: 16px; min-width: 0 }
+#howto {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  color: var(--muted);
+}
+#howto h2 { color: var(--text); margin: 22px 0 8px }
+#howto h2:first-of-type { margin-top: 4px }
+#howto b, #howto strong { color: var(--text) }
+#howto ul { padding-left: 18px; margin: 6px 0 10px }
+#howto li { margin: 5px 0 }
+@media (max-width: 980px) {
+  .layout { grid-template-columns: minmax(0, 1fr) }
+  #howto { position: static; max-height: none; overflow: visible }
+}
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.cardHead .hint { margin-top: 2px }
+.hint { color: var(--muted); font-size: 12.5px; line-height: 1.45 }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.spacer { flex: 1 }
+
+/* ---------- controls ---------- */
+input, button, textarea { font: inherit; color: inherit }
+button {
+  cursor: pointer;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  padding: 6px 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color .12s, border-color .12s;
+}
+button:hover:not(:disabled) { background: var(--surface-2); border-color: var(--muted) }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+button:disabled { cursor: not-allowed; opacity: .55 }
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover) }
+button.danger { color: var(--danger) }
+button.link {
+  border: none;
+  background: none;
+  color: var(--accent);
+  padding: 0 2px;
+  font-weight: 500;
+}
+button.link:hover:not(:disabled) { background: none; text-decoration: underline }
+kbd {
+  font-family: var(--mono);
+  font-size: 11px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 4px;
+  opacity: .8;
+  margin-left: 6px;
+}
+input[type="text"] {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+input[type="text"]:disabled { background: var(--surface-2); color: var(--muted) }
+
+/* segmented radio control */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.segmented label {
+  position: relative;
+  padding: 4px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+.segmented input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.segmented label:has(input:checked) {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .15), 0 0 0 1px var(--border);
+}
+.segmented label:has(input:focus-visible) { box-shadow: var(--focus) }
+.fieldLabel { font-size: 13px; font-weight: 600; color: var(--muted) }
+
+/* toggle switch built on a native checkbox */
+input.switch {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  margin: 1px 0 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--switch-off) radial-gradient(circle, #fff 0 7px, transparent 7.5px) no-repeat 0 0 / 20px 20px;
+  transition: background-color .15s, background-position .15s;
+}
+input.switch:checked { background-color: var(--accent); background-position: 16px 0 }
+input.switch:disabled { cursor: not-allowed; opacity: .5 }
+
+/* ---------- configuration editor ---------- */
+#awsConfigTextArea {
+  display: block;
+  width: 100%;
+  height: max(320px, calc(100vh - 380px));
+  min-height: 200px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 20px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--code-bg);
+  resize: vertical;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+#awsConfigTextArea.invalid { border-color: var(--danger) }
+.editorStatus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  min-height: 22px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+#configStatus.ok::before, #configStatus.error::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 1px;
+  background: var(--success);
+}
+#configStatus.error { color: var(--danger) }
+#configStatus.error::before { background: var(--danger) }
+#dirtyIndicator {
+  color: var(--warn-text);
+  background: var(--warn-soft);
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-weight: 500;
+}
+#dirtyIndicator[hidden] { display: none }
+.editorFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.colorTool { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0 }
+.colorTool .hint { min-width: 0 }
+#colorPicker {
+  width: 32px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.hexInput {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  padding-left: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.hexInput:focus-within { box-shadow: var(--focus) }
+#colorValue {
+  font-family: var(--mono);
+  width: 9ch;
+  border: none;
+  background: transparent;
+  padding-left: 2px;
+  box-shadow: none;
+}
+
+/* ---------- messages ---------- */
+.msgArea:empty { display: none }
+.editorFooter .msgArea { flex: 1 1 0; min-width: 0; text-align: right }
+.editorFooter #saveButton { flex: none }
+@media (max-width: 560px) { .editorFooter { flex-wrap: wrap } }
+.msgArea span {
+  display: inline-block;
+  text-align: left;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.msgArea .success { color: var(--success); background: var(--success-soft) }
+.msgArea .warn { color: var(--danger); background: var(--danger-soft) }
+.warn { color: var(--danger) }
+
+/* ---------- Config Hub ---------- */
+.formGrid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 14px;
+  align-items: center;
+  max-width: 520px;
+}
+.formGrid label { font-weight: 500 }
+.inputSuffix { display: flex; align-items: center; gap: 6px; color: var(--muted) }
+#configHubDomain { width: 18ch }
+#configHubClientId { width: 100% }
+.formActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px }
+
+/* ---------- settings ---------- */
+.settingList { list-style: none; margin: 0; padding: 0 }
+.setting { border-top: 1px solid var(--border) }
+.setting:first-child { border-top: none }
+.setting > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.setting .title { font-weight: 600 }
+.setting .hint { display: block; margin-top: 2px }
+.setting:has(input:disabled) > label { cursor: not-allowed }
+.setting:has(input:disabled) .title { color: var(--muted) }
+.setting.retired .title { text-decoration: line-through; color: var(--muted) }
+.settingInline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--border);
+}
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 0 7px;
+  margin-left: 6px;
+  border-radius: 999px;
+  vertical-align: 1px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.badge.gold { background: var(--warn-soft); color: var(--warn-text) }
+.badge.muted { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border) }
+
+#configSenderIdText { width: min(100%, 48ch); font-family: var(--mono) }
+.callout {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  font-size: 12.5px;
 }
 </style>
 </head>
 <body>
-<div class="pane" id="settingPane">
+<header class="topbar">
  <h1>Configuration</h1>
- <section id="standalonePanel">
-  <div id="storageDiv">
-   <div class="radioGroup">
-    <span>Storage:</span>
-    <label for="configStorageSyncRadioButton"><input type="radio" name="configStorage" id="configStorageSyncRadioButton" value="sync">Sync</label>
-    <label for="configStorageLocalRadioButton"><input type="radio" name="configStorage" id="configStorageLocalRadioButton" value="local">Local</label>
-    <button id="switchConfigHubButton" style="margin-left: auto;">Switch into fetching from Config Hub</button>
+ <span class="subtitle">AWS Extend Switch Roles</span>
+</header>
+
+<div class="layout">
+<main class="pane" id="settingPane">
+ <section id="standalonePanel" class="card" aria-labelledby="profilesHeading">
+  <div class="cardHead">
+   <div>
+    <h2 id="profilesHeading">Profiles</h2>
+    <div class="hint">Paste or write your switch-role profiles in <code>~/.aws/config</code> format.</div>
+   </div>
+   <div id="storageDiv" class="row">
+    <span class="fieldLabel" id="storageLabel" title="Sync shares the configuration between browsers signed in to your account, but holds fewer profiles. Local holds many more profiles on this browser only.">Storage</span>
+    <div class="segmented radioGroup" role="radiogroup" aria-labelledby="storageLabel">
+     <label for="configStorageSyncRadioButton" title="Shared between browsers with your account; limited size"><input type="radio" name="configStorage" id="configStorageSyncRadioButton" value="sync">Sync</label>
+     <label for="configStorageLocalRadioButton" title="This browser only; holds many more profiles"><input type="radio" name="configStorage" id="configStorageLocalRadioButton" value="local">Local</label>
+    </div>
+    <button id="switchConfigHubButton">Use Config Hub…</button>
    </div>
   </div>
-  <textarea id="awsConfigTextArea" spellcheck="false"></textarea>
-  <div>
-   <input type="color" id="colorPicker">
-   <b style="margin-left: 6px">#</b>
-   <input type="text" id="colorValue" maxlength="6" placeholder="RRGGBB">
-   <a style="float:right" target="_blank" rel="noopener noreferrer"
-      href="http://docs.aws.amazon.com/cli/latest/userguide/cli-roles.html">About ~/.aws/config file</a>
-  </div>
-  <div style="margin-top:12px">
-   <button id="saveButton">&nbsp; Save &nbsp;</button>
-   <span id="msgSpan" style="margin-left:12px"></span>
-  </div>
- </section>
- <section id="configHubPanel" style="display: none">
-  <h2>Config Hub settings</h2>
-  <div class="formItem">
-    <label for="configHubDomain">Domain:</label>
-    <input id="configHubDomain" type="text" maxlength="40" style="width: 15ex">.aesr.dev
-  </div>
-  <div class="formItem">
-    <label for="configHubClientId">Client ID:</label>
-    <input id="configHubClientId" type="text" maxlength="40" style="width: 40ex">
-  </div>
-  <div style="margin-top:12px">
-   <button id="cancelConfigHubButton">Cancel</button>
-   <button id="connectConfigHubButton">Connect Config Hub</button>
-   <button id="disconnectConfigHubButton">Disconnect</button>
-   <button id="reloadConfigHubButton">Reload config from Hub</button>
-   <span id="remoteMsgSpan" style="margin-left:12px"></span>
-  </div>
- </section>
- <section id="settings">
-  <h1>Settings</h1>
-  <ul>
-    <li><label for="hidesAccountIdCheckBox"><input type="checkbox" id="hidesAccountIdCheckBox">Hide account id</label></li>
-    <li><label for="showOnlyMatchingRolesCheckBox"><input type="checkbox" id="showOnlyMatchingRolesCheckBox">Show only matching roles</label></li>
-    <li><label for="autoTabGroupingCheckBox"><input type="checkbox" id="autoTabGroupingCheckBox">Automatic tab grouping for multi-Session</label> (Experimental, Supporters only) </li>
-    <li><label for="signinEndpointInHereCheckBox"><input type="checkbox" id="signinEndpointInHereCheckBox">Sign-in endpoint in current region</label> (Experimental, Supporters only) </li>
-    <li><s><label for="autoAssumeLastRoleCheckBox"><input type="checkbox" id="autoAssumeLastRoleCheckBox">Automatically assume last assumed role</label> (Experimental) </s> (temporarily disabled) </li>
-    <li class="radioGroup">
-      <span>Visual mode:</span>
-      <label for="defaultVisualRadioButton"><input type="radio" name="visual" id="defaultVisualRadioButton" value="default">Browser default</label>
-      <label for="lightVisualRadioButton"><input type="radio" name="visual" id="lightVisualRadioButton" value="light">Light</label>
-      <label for="darkVisualRadioButton"><input type="radio" name="visual" id="darkVisualRadioButton" value="dark">Dark</label>
-    </li>
-  </ul>
- </section>
- <section id="api">
-  <h1>Extension API</h1>
-  <div class="formItem">
-   <label for="configSenderIdText">Config sender extension ID:</label>
-   <input id="configSenderIdText" type="text" maxlength="48" style="width: 48ex">
-  </div>
- </section>
-</div>
-<div class="pane" id="howto">
- <h1>How to configure</h1>
- <section>
-  <h2>Simple Configuration</h2>
-  <p>The simplest configuration is for multiple <b>target roles</b> when you always intend to show the whole list.  <b>Target roles</b> can be expressed with a <code>role_arn</code> or with both <code>aws_account_id</code> and <code>role_name</code>.</p>
 
+  <textarea id="awsConfigTextArea" spellcheck="false" autocapitalize="off" autocomplete="off"
+    aria-label="Profiles configuration" aria-describedby="configStatus"
+    placeholder="[profile marketingadmin]&#10;role_arn = arn:aws:iam::123456789012:role/marketingadmin&#10;color = ffaaee"></textarea>
+  <div class="editorStatus">
+   <span id="configStatus" aria-live="polite"></span>
+   <span class="spacer"></span>
+   <span id="dirtyIndicator" hidden>Unsaved changes</span>
+  </div>
+
+  <div class="editorFooter">
+   <div class="colorTool" title="Select a 6-digit hex color in the editor, then pick a new color here to replace it.">
+    <input type="color" id="colorPicker" aria-label="Color picker">
+    <span class="hexInput">#<input type="text" id="colorValue" maxlength="6" placeholder="RRGGBB" aria-label="Hex color"></span>
+    <span class="hint">Select a hex color in the editor to change it</span>
+   </div>
+   <span id="msgSpan" class="msgArea" role="status" aria-live="polite"></span>
+   <button id="saveButton" class="primary">Save<kbd id="saveShortcut">Ctrl+S</kbd></button>
+  </div>
+ </section>
+
+ <section id="configHubPanel" class="card" style="display: none" aria-labelledby="configHubHeading">
+  <div class="cardHead">
+   <div>
+    <h2 id="configHubHeading">Config Hub</h2>
+    <div class="hint">Fetch your profiles from your organization's Config Hub instead of editing them here.</div>
+   </div>
+   <span class="badge gold">Supporters only</span>
+  </div>
+  <div class="formGrid">
+   <label for="configHubDomain">Domain</label>
+   <span class="inputSuffix"><input id="configHubDomain" type="text" maxlength="40" spellcheck="false" placeholder="your-team">.aesr.dev</span>
+   <label for="configHubClientId">Client ID</label>
+   <input id="configHubClientId" type="text" maxlength="40" spellcheck="false">
+  </div>
+  <div class="formActions">
+   <button id="connectConfigHubButton" class="primary">Connect</button>
+   <button id="reloadConfigHubButton" class="primary">Reload config from Hub</button>
+   <button id="cancelConfigHubButton">Back to editor</button>
+   <button id="disconnectConfigHubButton" class="danger">Disconnect</button>
+   <span id="remoteMsgSpan" class="msgArea" role="status" aria-live="polite"></span>
+  </div>
+ </section>
+
+ <section id="settings" class="card" aria-labelledby="settingsHeading">
+  <div class="cardHead"><h2 id="settingsHeading">Settings</h2></div>
+  <ul class="settingList">
+   <li class="setting">
+    <label for="hidesAccountIdCheckBox">
+     <input type="checkbox" class="switch" id="hidesAccountIdCheckBox">
+     <span><span class="title">Hide account ID</span>
+      <span class="hint">Hide the account ID shown for each profile.</span></span>
+    </label>
+   </li>
+   <li class="setting">
+    <label for="showOnlyMatchingRolesCheckBox">
+     <input type="checkbox" class="switch" id="showOnlyMatchingRolesCheckBox">
+     <span><span class="title">Show only matching roles</span>
+      <span class="hint">Only list profiles whose role name matches the role you are signed in with in the base account.</span></span>
+    </label>
+   </li>
+   <li class="setting">
+    <label for="autoTabGroupingCheckBox">
+     <input type="checkbox" class="switch" id="autoTabGroupingCheckBox">
+     <span><span class="title">Automatic tab grouping for multi-session</span><span class="badge">Experimental</span><span class="badge gold">Supporters only</span>
+      <span class="hint">Group tabs of the same console session, named after the profile. Removing a group signs out of that session.</span></span>
+    </label>
+   </li>
+   <li class="setting">
+    <label for="signinEndpointInHereCheckBox">
+     <input type="checkbox" class="switch" id="signinEndpointInHereCheckBox">
+     <span><span class="title">Sign-in endpoint in current region</span><span class="badge">Experimental</span><span class="badge gold">Supporters only</span>
+      <span class="hint">Use the regional sign-in endpoint instead of <i>signin.aws.amazon.com</i> on regional console pages. Switching can be faster far from Virginia.</span></span>
+    </label>
+   </li>
+   <li class="setting retired">
+    <label for="autoAssumeLastRoleCheckBox">
+     <input type="checkbox" class="switch" id="autoAssumeLastRoleCheckBox">
+     <span><span class="title">Automatically assume last assumed role</span><span class="badge muted">Temporarily disabled</span>
+      <span class="hint">On the next sign-in, assume the role you were last in if you signed out without returning to the base account.</span></span>
+    </label>
+   </li>
+  </ul>
+  <div class="settingInline">
+   <div>
+    <div class="title" id="visualLabel" style="font-weight:600">Appearance</div>
+    <div class="hint">Theme for the popup and this page.</div>
+   </div>
+   <div class="segmented radioGroup" role="radiogroup" aria-labelledby="visualLabel">
+    <label for="defaultVisualRadioButton"><input type="radio" name="visual" id="defaultVisualRadioButton" value="default">System</label>
+    <label for="lightVisualRadioButton"><input type="radio" name="visual" id="lightVisualRadioButton" value="light">Light</label>
+    <label for="darkVisualRadioButton"><input type="radio" name="visual" id="darkVisualRadioButton" value="dark">Dark</label>
+   </div>
+  </div>
+ </section>
+
+ <section id="api" class="card" aria-labelledby="apiHeading">
+  <div class="cardHead">
+   <div>
+    <h2 id="apiHeading">Extension API</h2>
+    <div class="hint">Allow another extension to send your switch-role configuration.
+     <a href="https://github.com/tilfinltd/aws-extend-switch-roles/wiki/External-API#config-sender-extension" target="_blank" rel="noopener noreferrer">How to build a config sender</a></div>
+   </div>
+  </div>
+  <div class="formGrid">
+   <label for="configSenderIdText">Config sender extension ID</label>
+   <input id="configSenderIdText" type="text" maxlength="48" spellcheck="false">
+  </div>
+  <div class="callout">Storage is switched to <b>Local</b> when a configuration is received from a config sender.</div>
+ </section>
+</main>
+
+<aside class="pane" id="howto" aria-labelledby="howtoHeading">
+ <section>
+  <h2 id="howtoHeading">Simple configuration</h2>
+  <p>List the <b>target roles</b> you always want to see. A target role is defined by <code>role_arn</code>, or by both <code>aws_account_id</code> and <code>role_name</code>.</p>
   <h3>Optional parameters</h3>
   <ul>
-   <li><code>color</code> - The RGB hex value (without the prefix '#') for the color of the header bottom border and around the current profile.</li>
-   <li><code>region</code> - Changing the region whenever switching the role if this parameter is specified.</li>
-   <li><code>image</code> - The uri of an image to use on top of any color attribute supplied. The color and image are not mutually exclusive.</li>
+   <li><code>color</code> – RGB hex (without <code>#</code>) for the header border and current-profile highlight.</li>
+   <li><code>region</code> – Region to switch to together with the role.</li>
+   <li><code>image</code> – URI of an image shown on top of the color. Both can be used together.</li>
   </ul>
   <pre>
 [profile marketingadmin]
@@ -227,22 +581,19 @@ region=ap-northeast-1
 [athirdaccount]
 aws_account_id = 987654321988
 role_name = athirdrole
-image = "https://aesr.dev/img/150"
-  </pre>
+image = "https://aesr.dev/img/150"</pre>
  </section>
  <section>
-  <h2>Complex Configuration</h2>  
-  <p>More complex configurations involve multiple AWS accounts and/or organizations.</p>
+  <h2>Complex configuration</h2>
+  <p>For multiple AWS accounts and/or organizations.</p>
   <ul>
-   <li>A profile specified by the <code>source_profile</code> of the others is defined as <b>base account</b></li>
-   <li>If your account is aliased, you specify <code>aws_account_alias</code> in <b>base account</b>.</li>
-   <li>If an <code>role_name</code> is specified in a <b>base account</b> it will also check for the role that is used to login to AWS.
-    This can be used to select a subset of accounts when you are using an SSO IdP to login to AWS. If a role name starts with <i>AWSReservedSSO_</i>, the value should be only the <b>permission set</b>>** name.
-  </li>
-   <li>A <b>target role</b> is associated with a <b>base account</b> by its <code>source_profile</code> specifying the profile name of the base account.</li>
-   <li>As above, <b>target roles</b> can be expressed with a <code>role_arn</code> or with both <code>aws_account_id</code> and <code>role_name</code> and can pass the optional parameters.</li>
-   <li>If <code>target_role_name</code> is set in <b>base account</b>, the value is provided as the default role name for each <b>target roles</b>.</li>
-   <li>If <code>target_region</code> is set in <b>base account</b>, the value is provided as the default region for each <b>target roles</b>.</li>
+   <li>A profile referenced by other profiles' <code>source_profile</code> is a <b>base account</b>.</li>
+   <li>If the account is aliased, set <code>aws_account_alias</code> in the base account.</li>
+   <li>A <code>role_name</code> in a base account also matches the role you used to sign in to AWS, which selects a subset of accounts with an SSO IdP. For roles starting with <i>AWSReservedSSO_</i>, use only the <b>permission set</b> name.</li>
+   <li>A <b>target role</b> belongs to a base account through its <code>source_profile</code>.</li>
+   <li>Target roles use <code>role_arn</code>, or <code>aws_account_id</code> with <code>role_name</code>, plus the optional parameters above.</li>
+   <li><code>target_role_name</code> in a base account sets the default role name for its target roles.</li>
+   <li><code>target_region</code> in a base account sets the default region for its target roles.</li>
   </ul>
   <pre>
 [organization1]
@@ -310,32 +661,12 @@ source_profile = Org3-BaseAccount1
 [Org2-Account2-Role2]
 aws_account_id = 222200002222
 role_name = Role2
-source_profile = Org3-BaseAccount2
-  </pre>
-  <p>If you sign-in a base account, target roles of the other base accounts are excluded.</p>
-  <p>The 'Show only matching roles' setting is for use with more sophisticated account structures where you're using AWS Organizations with multiple accounts along with AWS Federated Logins via something like Active Directory or Google GSuite.  Common practice is to have a role in the master account that is allowed to assume a role of the same name in other member accounts.  Checking this box means that if you're logged in to the 'Developer' role in the master account, only member accounts with a role_arn ending in 'role/Developer' will be shown.  You won't see roles that your current role can't actually assume.</p>
+source_profile = Org3-BaseAccount2</pre>
+  <p>When you sign in to a base account, target roles of the other base accounts are excluded.</p>
+  <p><b>Show only matching roles</b> suits AWS Organizations with federated sign-in (for example Active Directory or Google Workspace), where a role in the management account may assume the role of the same name in member accounts. Signed in as <i>Developer</i>, you only see member accounts whose <code>role_arn</code> ends in <code>role/Developer</code> — roles you can actually assume.</p>
+  <p><a target="_blank" rel="noopener noreferrer" href="https://docs.aws.amazon.com/cli/latest/userguide/cli-roles.html">About the ~/.aws/config file</a></p>
  </section>
- <section>
-  <h2>Settings</h2>
-  <ul>
-   <li><b>Hide account id</b> hides the account_id for each profile.</li>
-   <li><b>Show only matching roles</b> filters to only show profiles with roles that match your role in your master account.</li>
-   <li><b>Automatic tab grouping for multi-Session (Experimental, Supporters only)</b> automatically organizes tabs from the same AWS Management Console multi-session into tab groups. The tab group name will be the corresponding profile name. When a tab group is removed, the corresponding session will be automatically signed out.</li>
-   <li><b>Sign-in endpoint in current region (Experimental, Supporters only)</b> instead of <i>signin.aws.amazon.com</i> when you browse a non-global page in AWS Management Console. For those working geographically far from Virginia, the switch role may be a little faster.</li>
-   <li><b>Automatically assume last assumed role (Experimental)</b> automatically assumes last assumed role on the next sign-in if did not back to the base account and signed out.</li>
-   <li><b>Configuration storage</b> specifies which storage to save to. 'Sync' can automatically share it between browsers with your account but cannot store many profiles.
-    'Local' is the exact opposite of 'Sync.'</li>
-   <li><b>Visual mode</b> specifies whether light mode or dark mode is applied to the UI appearance.</li>
-  </ul>
- </section>
- <section>
-  <h2>Extension API</h2>
-  <ul>
-   <li><b>Config sender extension</b> allowed by the <b>ID</b> can send your switch roles configuration to this extension.
-     <strong class="warn">'Configuration storage' forcibly becomes 'Local' when the configuration is received from a config sender.</strong>
-     <a href="https://github.com/tilfinltd/aws-extend-switch-roles/wiki/External-API#config-sender-extension" target="_blank" rel="noopener noreferrer">See</a> how to make your config sender extension.</li>
-  </ul>
- </section>
+</aside>
 </div>
 </body>
 </html>
