@@ -2,7 +2,7 @@
 
 ## Project shape
 
-- This is a cross-browser extension for Chrome, Firefox, and Edge that augments AWS IAM role switching.
+- This is a cross-browser extension for Chrome, Firefox, and Edge that augments AWS IAM role switching. A Safari build is generated from the Firefox-style background-script manifest (`manifest_safari.json`).
 - Keep the three execution contexts distinct:
   - `src/js/background.js` handles extension lifecycle, storage synchronization, and external configuration.
   - `src/js/content.js` runs in AWS Console pages and injects the role-switching UI.
@@ -14,6 +14,7 @@
 
 - Edit source files under `src/`; do not edit generated files under `dist/`.
 - Use `npm run build` for production builds and `npm run build:dev` for development builds.
+- Use `npm run build:safari` on macOS with Xcode to build the Safari app (`bin/build_safari.sh`). Its Xcode project and app are generated under `dist/`; don't commit them.
 - Run `npm test` for unit tests. Use `npm run test_emulator` for Playwright extension tests when the change affects browser behavior.
 - `src/js/content.js` is copied rather than Rollup-bundled, so keep its dependencies compatible with the content-script environment.
 
