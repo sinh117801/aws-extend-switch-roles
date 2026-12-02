@@ -57,3 +57,4 @@ async function writeManifestJsonFile({ browser, dev }) {
 
 await writeManifestJsonFile({ browser: 'chrome', dev: values.dev });
 await writeManifestJsonFile({ browser: 'firefox', dev: values.dev });
+await writeManifestJsonFile({ browser: 'safari', dev: values.dev });

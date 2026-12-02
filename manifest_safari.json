@@ -1,0 +1,7 @@
+{
+  "permissions": ["activeTab", "storage"],
+  "optional_permissions": ["https://*.aesr.dev/*"],
+  "background": {
+    "scripts": ["js/background.js"]
+  }
+}

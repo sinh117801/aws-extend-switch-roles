@@ -4,7 +4,7 @@
 [![Firefox Add-on](https://img.shields.io/amo/v/aws-extend-switch-roles3.svg)](https://addons.mozilla.org/ja/firefox/addon/aws-extend-switch-roles3/)
 [![Edge Add-on](https://img.shields.io/badge/dynamic/json?label=edge%20add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fdcflbohnocoeheondddeoknmgbngijbi)](https://microsoftedge.microsoft.com/addons/detail/aws-extend-switch-roles/dcflbohnocoeheondddeoknmgbngijbi)
 
-Extend your AWS IAM switching roles by Chrome extension, Firefox add-on, or Edge add-on
+Extend your AWS IAM switching roles by Chrome extension, Firefox add-on, or Edge add-on, or in Safari by [building it from source](#safari-build-from-source)
 
 Switch role history only stores the last 5 roles (maximum) on the AWS Management Console.
 This extension shows a menu of switchable roles that you can configure manually.
@@ -30,6 +30,47 @@ This extension does not restrict the use of other compatible browsers. The versi
 - [AWS Extend Switch Roles - Chrome Web Store](https://chromewebstore.google.com/detail/aws-extend-switch-roles/jpmkfafbacpgapdghgdpembnojdlgkdl?utm_source=github)
 - [AWS Extend Switch Roles :: Add-ons for Firefox](https://addons.mozilla.org/firefox/addon/aws-extend-switch-roles3/)
 - [AWS Extend Switch Roles - Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/aws-extend-switch-roles/dcflbohnocoeheondddeoknmgbngijbi)
+
+### Safari (build from source)
+
+Safari extensions ship inside a macOS app, so for Safari you build the app yourself with Xcode. It is built from the same source as the Firefox add-on.
+
+Requirements:
+
+- macOS with full [Xcode](https://apps.apple.com/app/xcode/id497799835) installed and selected. The Command Line Tools alone don't include Apple's Safari Web Extension converter.
+  ```sh
+  sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+  ```
+- Node.js and npm
+
+Build:
+
+```sh
+npm ci
+npm run build:safari
+```
+
+This builds the extension into `dist/safari`, converts it to an Xcode project in `dist/safari-xcode`, and builds the app at `dist/safari-app/AWS Extend Switch Roles.app`. Optional environment variables:
+
+- `BUNDLE_ID`: the app's bundle identifier (default `dev.local.aesr-safari`)
+- `DEVELOPMENT_TEAM`: your Apple Developer team ID, to sign the app with your team instead of signing it to run locally only
+
+Install:
+
+1. Copy `AWS Extend Switch Roles.app` to `/Applications` or `~/Applications`, and open it once. This registers the extension with Safari.
+2. Without `DEVELOPMENT_TEAM`, the app is signed to run locally only, and Safari hides it until you allow unsigned extensions. In Safari, open **Settings › Advanced**, tick **Show features for web developers**, then on the **Developer** tab tick **Allow unsigned extensions**. Safari turns this off every time it quits.
+3. In **Safari › Settings › Extensions**, turn on **AWS Extend Switch Roles** and allow it on the AWS Console sites.
+
+If you built the app on another Mac and macOS won't open it, clear the download flag:
+
+```sh
+xattr -dr com.apple.quarantine ~/Applications/"AWS Extend Switch Roles.app"
+```
+
+Notes:
+
+- The options page opens in a Safari window rather than a tab, because Safari ignores `options_ui.open_in_tab`.
+- The automatic tab grouping setting doesn't work, because Safari doesn't support the `tabGroups` API. This is the same as in Firefox.
 
 ## Configuration
 
